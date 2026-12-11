@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy Refactoring Workbench</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Legacy Refactoring &amp; Transpilation Workbench</h1>
+  <span class="badge">100% local · offline</span>
+</header>
+<main>
+  <section class="left">
+    <div class="row">
+      <select id="sample"><option value="">Load sample…</option></select>
+      <select id="lang"><option value="">Auto-detect</option><option value="basic">BASIC</option><option value="c">C</option></select>
+    </div>
+    <textarea id="src" spellcheck="false" placeholder="Paste legacy BASIC (line-numbered) or C source…"></textarea>
+    <div class="row">
+      <button id="run" class="primary">Analyze &amp; transpile</button>
+      <button id="save">Save project</button>
+      <a id="export" class="btn disabled" href="#">Export zip</a>
+    </div>
+    <div id="status" class="status" role="status"></div>
+    <h3>Saved projects</h3>
+    <ul id="projects" class="plist"></ul>
+  </section>
+  <section class="right">
+    <nav id="tabs">
+      <button data-t="overview" class="on">Overview</button><button data-t="cfg">CFG</button>
+      <button data-t="flow">Data flow</button><button data-t="log">Refactor log</button>
+      <button data-t="py">Python</button><button data-t="js">JavaScript</button>
+      <button data-t="tests">Tests</button><button data-t="verify">Verify</button><button data-t="ir">IR</button>
+    </nav>
+    <div id="panel"><p class="muted">Pick a sample or paste code, then press <b>Analyze &amp; transpile</b>.</p></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
